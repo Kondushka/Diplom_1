@@ -50,6 +50,14 @@ def mock_ingredient(ingredient_data):
     mock_ingredient.get_price.return_value = ingredient_data['price']
     return mock_ingredient
 
+@pytest.fixture()
+def mock_ingredient_extra():
+    mock_ingredient_extra = Mock()
+    mock_ingredient_extra.get_type.return_value = INGREDIENT_TYPE_FILLING
+    mock_ingredient_extra.get_name.return_value = 'Куриная котлета'
+    mock_ingredient_extra.get_price.return_value = 120.0
+    return mock_ingredient_extra
+
 
 @pytest.fixture()
 def burger():
